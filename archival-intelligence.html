@@ -11,7 +11,7 @@
    Same family as the Institute page: black ground, serif title, mono labels, the palette strip.
    The project's colour is fern green (its dot on the Institute page). */
 :root{
-  --ground:#020202; --panel:#0c0d0b; --ink:#ece7d8; --muted:#a09b8a; --dim:#6d695d; --line:#2b2a25;
+  --ground:#020202; --panel:#0c0d0b; --ink:#ece7d8; --muted:#a09b8a; --dim:#8f8a7a; --line:#2b2a25;
   --rust:#b5552f; --amber:#d39a3a; --lichen:#c9c46a; --moss:#7f9a45; --fern:#3f8f5a; --teal:#3f9c94; --pink:#b8598f; --violet:#8a5fb0; --bone:#d8cfa6;
   --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
@@ -21,7 +21,7 @@ html,body{margin:0;background:var(--ground);color:var(--ink)}
 body{font-family:var(--body);font-size:16px;line-height:1.6}
 a{color:inherit}
 .pad{padding-inline:clamp(18px,4vw,56px)}
-.label{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.label{font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding-block:22px}
 header .home{color:var(--muted);text-decoration:none}
 header .home:hover{color:var(--ink)}
@@ -39,11 +39,11 @@ figure{margin:0;display:flex;flex-direction:column;align-items:center}
 .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.4s ease}
 .plate img.on{opacity:1}
 .plate img.wide{object-fit:contain}
-figcaption{margin-top:10px;color:var(--dim);font-size:.8rem;width:min(100%,61.5vh)}
+figcaption{margin-top:10px;color:var(--dim);font-size:.86rem;width:min(100%,61.5vh)}
 .steps h3{font-family:var(--display);font-weight:500;font-size:1.2rem;margin:22px 0 4px}
 .steps p{margin:0;color:var(--muted)}
 section{border-top:1px solid var(--line);padding-block:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px clamp(24px,5vw,72px)}
-section h2{font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+section h2{font:500 .82rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
 section .body{max-width:64ch}
 section .body > p:first-child{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.35;margin-top:0}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 32px;margin-top:8px}
@@ -53,11 +53,13 @@ section .body > p:first-child{font-family:var(--display);font-size:clamp(1.2rem,
 .figs b{display:block;font-family:var(--display);font-weight:300;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
 .figs span{color:var(--muted);font-size:.9rem}
 .note{color:var(--muted)}
-.draft{font:500 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid var(--line);padding:2px 7px;border-radius:2px;vertical-align:middle}
+.draft{font:500 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid var(--line);padding:2px 7px;border-radius:2px;vertical-align:middle}
 .strip{display:flex;height:10px}.strip i{flex:1}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:14px 18px;color:var(--dim)}
 @media (max-width:780px){.hero,section{grid-template-columns:1fr}.plate{max-height:70vh;width:min(100%,52.5vh)}figcaption{width:min(100%,52.5vh)}}
 @media (prefers-reduced-motion:reduce){.plate img{transition:none}html{scroll-behavior:auto}}
+/* readers who ask their system for more contrast get all text at full strength */
+@media (prefers-contrast:more){:root{--muted:var(--ink);--dim:var(--ink)}}
 </style>
 </head>
 <body>

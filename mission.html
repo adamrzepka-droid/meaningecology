@@ -11,7 +11,7 @@
    Same family as the Institute page: black ground, serif title, mono labels, the palette strip.
    The project's colour is fern green (its dot on the Institute page). */
 :root{
-  --ground:#020202; --panel:#0c0d0b; --ink:#ece7d8; --muted:#a09b8a; --dim:#6d695d; --line:#2b2a25;
+  --ground:#020202; --panel:#0c0d0b; --ink:#ece7d8; --muted:#a09b8a; --dim:#8f8a7a; --line:#2b2a25;
   --rust:#b5552f; --amber:#d39a3a; --lichen:#c9c46a; --moss:#7f9a45; --fern:#3f8f5a; --teal:#3f9c94; --pink:#b8598f; --violet:#8a5fb0; --bone:#d8cfa6;
   --display:"Newsreader",Georgia,serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
 }
@@ -21,7 +21,7 @@ html,body{margin:0;background:var(--ground);color:var(--ink)}
 body{font-family:var(--body);font-size:16px;line-height:1.6}
 a{color:inherit}
 .pad{padding-inline:clamp(18px,4vw,56px)}
-.label{font:500 .72rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.label{font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 28px;padding-block:22px}
 header .home{color:var(--muted);text-decoration:none}
 header .home:hover{color:var(--ink)}
@@ -38,9 +38,9 @@ figure{margin:0}
 .plate{position:relative;aspect-ratio:3/4;max-height:82vh;margin-inline:auto;overflow:hidden;background:#000}
 .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2.4s ease}
 .plate img.on{opacity:1}
-figcaption{margin-top:10px;color:var(--dim);font-size:.8rem;max-width:60ch}
+figcaption{margin-top:10px;color:var(--dim);font-size:.86rem;max-width:60ch}
 section{border-top:1px solid var(--line);padding-block:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px clamp(24px,5vw,72px)}
-section h2{font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
+section h2{font:500 .82rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
 section .body{max-width:64ch}
 section .body > p:first-child{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.35;margin-top:0}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px 32px;margin-top:8px}
@@ -50,11 +50,15 @@ section .body > p:first-child{font-family:var(--display);font-size:clamp(1.2rem,
 .figs b{display:block;font-family:var(--display);font-weight:300;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
 .figs span{color:var(--muted);font-size:.9rem}
 .note{color:var(--muted)}
-.draft{font:500 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid var(--line);padding:2px 7px;border-radius:2px;vertical-align:middle}
+.draft{font:500 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);border:1px solid var(--line);padding:2px 7px;border-radius:2px;vertical-align:middle}
 .strip{display:flex;height:10px}.strip i{flex:1}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:14px 18px;color:var(--dim)}
 @media (max-width:780px){.hero,section{grid-template-columns:1fr}.plate{max-height:70vh}}
 @media (prefers-reduced-motion:reduce){.plate img{transition:none}html{scroll-behavior:auto}}
+/* readers who ask their system for more contrast get all text at full strength */
+@media (prefers-contrast:more){:root{--muted:var(--ink);--dim:var(--ink)}}
+.body ul{margin:0 0 1em;padding-left:1.25em}
+.body li{margin:.55em 0;color:var(--muted)}
 </style>
 <style>
 .lead{padding-block:clamp(20px,5vw,64px) clamp(32px,6vw,72px);max-width:1100px}
@@ -79,7 +83,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 <main>
 <div class="lead pad">
   <span class="kicker label">Mission</span>
-  <h1>To study the history of social network conditions for the production of novel meaning, so that we can assess, preserve and foster those conditions now.</h1>
+  <h1>To study the history of social network conditions for the production of new meaning, so that we can assess, preserve and foster those conditions now.</h1>
 </div>
 
 <section class="pad">
@@ -97,7 +101,22 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   <div class="body">
     <p>The analogy may sound alarmist. Yet it is both predictable and increasingly documented.</p>
     <p>A 2025 study by researchers at the University of Southern California, for example, linked the spread of language models as writing assistants to marked declines in linguistic diversity. A 2026 study by researchers at Carnegie Mellon, Oxford, MIT and UCLA found that AI assistance improves immediate performance while reducing persistence and the ability to work unaided. As these systems consume a growing proportion of their own products, the effects of recursion and flattening are already visible.</p>
-    <p>What is at stake is the capacity to think in new ways about every other challenge we face: the application of creative insight, rooted in the long history of human meaning, to the discovery of novel solutions.</p>
+    <p>What is at stake is the capacity to think in new ways about every other challenge we face: the application of creative insight, rooted in the long history of human meaning, to the discovery of creative solutions.</p>
+  </div>
+</section>
+
+<section class="pad">
+  <h2>Using AI to counter AI’s effects</h2>
+  <div class="body">
+    <p>The Institute deploys machine learning and generative AI (GAI) across its projects, in selective, laboratory-specific settings, with the larger aim of mitigating the effects of GAI on semiodiversity and the production of new ideas. For example: the initial phase of the Archival Intelligence project tested precisely what a large language model can contribute to the collation of manuscript documents, in pursuit of reconstructing sub-visible, early modern intellectual networks. The Daedala project used a large language model to code its data streams and build its graphics, with the aim of gaming out the damage to semiodiversity inflicted by such models.</p>
+    <p>The Institute’s core claims in this area, which will be rigorously assessed for every instrument at every stage, are these:</p>
+    <ul>
+      <li>Machine learning and advanced computing, which are material and long-assumed developments in technological capacity, should be distinguished from “AI,” which is now used primarily as a late-capitalist marketing term underwriting a distinct economic exploitation of unprecedented scope.</li>
+      <li>“AI” should be further distinguished from generative AI, which is a real, highly specific application of machine learning that poses the particular existential threat that the Institute intends to address.</li>
+      <li>Both machine learning and even GAI can and should be employed in efforts to mitigate the damage that GAI, in particular, is causing to semiodiversity.</li>
+      <li>These efforts must be highly self-aware, self-critical, and purpose-built.</li>
+    </ul>
+    <p>We might imagine, for example, a research vessel devoted to ecological preservation and the protection of species, using diesel fuel and military-grade radar systems in its work. Another useful analogy is inoculation against disease, where antibodies are built up using weakened versions of the pathogen itself, in controlled conditions.</p>
   </div>
 </section>
 
@@ -106,10 +125,19 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   <div class="body">
     <p>The Institute applies advanced computational tools, detached from a profit motive and detached from marketing, to understand how innovative thinking has emerged from particular social and intellectual formations in the past, and to develop ways of protecting, sustaining and cultivating such formations now.</p>
     <p>This is a new iteration of the goals and methods that have always defined humanist inquiry. It has two projects under way.</p>
+    <p>Reads the past. An instrument for recovering lost networks of intellectual exchange from the manuscript record.</p>
+    <p>Watches the present. A research vessel that gathers current research and draws the futures that follow from it.</p>
     <div class="two">
       <a href="archival-intelligence.html" style="--c:var(--fern)"><h3>Archival Intelligence</h3><p>Reads the past. An instrument for recovering lost networks of intellectual exchange from the manuscript record.</p></a>
       <a href="daedala.html" style="--c:var(--pink)"><h3>Daedala</h3><p>Watches the present. A research vessel that gathers current research and draws the futures that follow from it.</p></a>
     </div>
+  </div>
+</section>
+
+<section class="pad">
+  <h2>The theory</h2>
+  <div class="body">
+    <p>This site will host a series of blog-style “white papers” setting out the larger arguments for the Institute’s mission and methods, starting in 2027.</p>
   </div>
 </section>
 </main>
