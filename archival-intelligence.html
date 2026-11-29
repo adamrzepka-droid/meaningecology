@@ -42,6 +42,9 @@ figure{margin:0;display:flex;flex-direction:column;align-items:center}
 figcaption{margin-top:10px;color:var(--dim);font-size:.86rem;width:min(100%,61.5vh)}
 .steps h3{font-family:var(--display);font-weight:500;font-size:1.2rem;margin:22px 0 4px}
 .steps p{margin:0;color:var(--muted)}
+.steps h3:first-child{margin-top:0}
+.sub{font:500 .82rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:clamp(28px,4vw,44px) 0 16px;padding-top:clamp(22px,3vw,30px);border-top:1px solid var(--line)}
+.lead{font-family:var(--display);font-size:clamp(1.2rem,2vw,1.5rem);line-height:1.35;margin-top:0}
 section{border-top:1px solid var(--line);padding-block:clamp(32px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px clamp(24px,5vw,72px)}
 section h2{font:500 .82rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:6px 0 0}
 section .body{max-width:64ch}
@@ -57,6 +60,7 @@ section .body > p:first-child{font-family:var(--display);font-size:clamp(1.2rem,
 .strip{display:flex;height:10px}.strip i{flex:1}
 footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:14px 18px;color:var(--dim)}
 @media (max-width:780px){.hero,section{grid-template-columns:1fr}.plate{max-height:70vh;width:min(100%,52.5vh)}figcaption{width:min(100%,52.5vh)}}
+@media (max-width:480px){.figs b{font-size:2.1rem;white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.plate img{transition:none}html{scroll-behavior:auto}}
 /* readers who ask their system for more contrast get all text at full strength */
 @media (prefers-contrast:more){:root{--muted:var(--ink);--dim:var(--ink)}}
@@ -69,8 +73,8 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     <a href="#mission">Mission</a>
     <a href="#instrument">The instrument</a>
     <a href="#cases">Test cases</a>
+    <a href="#models">Models</a>
     <a href="#results">Results</a>
-    <a href="#next">Next</a>
     <a href="#archive">The archive</a>
     <a href="#partners">Partners</a>
     <a href="#contact">Contact</a>
@@ -119,6 +123,18 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   </div>
 </section>
 
+<section class="pad" id="models">
+  <h2>Three models</h2>
+  <div class="body">
+    <div class="steps">
+      <h3>An LLM base model</h3><p>Our first results emerged from single judgments in a commercial Large Language Model given archival images from the Folger Shakespeare and Oxford Bodleian Libraries. The instrument is shown pages and gives a verdict each time, but does not yet learn from one case to the next. The next stage gives it the means to learn.</p>
+      <h3>An iterative-learning instrument</h3><p>In this version, we implement conditions for the instrument to self-adjust over many rounds and many writers. We set goals and assess the outcomes, but allow the machine to improvise: letterforms, spacing, ink, paper, other material traces, physical dimensions, and whatever else proves useful are all fair game. We study what it comes to rely on. Where the instrument’s distinctions match those of paleographers, and where they reveal others, is one of the project’s interests.</p>
+      <h3>A dedicated model</h3><p>Here we are using high-performance computing to train a first model of our own, building on recent published methods. We are training this model in stages, first on public manuscript pages, then on the archive as it grows, and systematically opening its criteria to more of the page than letter shapes alone. This independent model aims to combine the capabilities of machine learning, high-performance computing, and traditional paleography, applied to — and continually informed by — a large and growing curated archive.</p>
+      <h3>The full laboratory</h3><p>These three versions of the instrument are designed ultimately to function together, in a virtual laboratory that also includes analysis of document content and metadata by large language models. Additional instruments, existing and new, can be connected: similar instruments trained on symbolic imagery, ink, and pigment, for example; three-dimensional scanning and analysis of artifacts; and molecular materials analysis.</p>
+    </div>
+  </div>
+</section>
+
 <section class="pad" id="results">
   <h2>Results so far</h2>
   <div class="body">
@@ -129,18 +145,17 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
       <div><b>36 of 45</b><span>same-writer pairs matched across different documents, with no false matches in 500</span></div>
     </div>
     <p class="note">The first two figures involve well-known writers; the third tests the harder case of hands compared across different documents.</p>
-  </div>
-</section>
-
-<section class="pad" id="next">
-  <h2>What comes next</h2>
-  <div class="body">
-    <p>The first results have emerged from single judgments: the instrument is shown pages and gives a verdict each time, but does not yet learn from one case to the next. The next stage gives it the means to learn.</p>
-    <div class="steps">
-      <h3>An iterative-learning instrument</h3><p>In this phase, we implement conditions for the instrument to self-adjust over many rounds and many writers. We set goals and assess the outcomes, but allow the machine to improvise: letterforms, spacing, ink, paper, other material traces, physical dimensions, and whatever else proves useful are all fair game. We study what it comes to rely on. Where the instrument’s distinctions match those of paleographers, and where they reveal others, is one of the project’s interests.</p>
-      <h3>A dedicated model</h3><p>In parallel, we are using high-performance computing to train a model of our own on the archive, building on recent published methods for matching handwriting in historical documents and opening them to more of the page than letter shapes alone. This independent model aims to combine the capabilities of machine learning, high-performance computing, and traditional paleography, applied to — and continually informed by — a large and growing curated archive.</p>
-      <h3>The full laboratory</h3><p>These two versions of the instrument are designed ultimately to function in tandem, in a virtual laboratory that also includes analysis of document content and metadata by large language models. Additional instruments, existing and new, can be connected: similar instruments trained on symbolic imagery, ink, and pigment, for example; three-dimensional scanning and analysis of artifacts; and molecular materials analysis.</p>
+    <h3 class="sub">A dedicated model: first results</h3>
+    <p class="lead">Trained and tested, November 2026.</p>
+    <div class="figs">
+      <div><b>26 of 26</b><span>pages by a known scribe found in the top ten among nearly 2,000 pages by other writers</span></div>
+      <div><b>17 of 17</b><span>pages John Donne wrote between 1610 and 1625 ranked first in the same search, each matched from pages he wrote years earlier or later</span></div>
+      <div><b>21 of 26</b><span>pages from across Donne’s career, 1602 to 1625, found in the top ten, most of them ranked first</span></div>
+      <div><b>142 of 189</b><span>letters in a single bound volume matched on the first attempt to another letter by the same writer, among 329 letters</span></div>
+      <div><b>88%</b><span>right writer ranked first on the field’s standard public test of 3,600 historical pages, within a point of the published result</span></div>
     </div>
+    <p class="note">The model works from the page image alone, with no names and no transcriptions. It was trained only on public manuscript pages; our own archive was used only to test it. The results hold when every reference page comes from a different library: 26 of 26 for the scribe and 20 of 26 for Donne. On the same tests, the project’s earlier search method found 12 of the Donne pages and matched half of the letters.</p>
+    <p class="note">The model was trained with the method of Marco Peer, Florian Kleber and Robert Sablatnig, “Towards Writer Retrieval for Historical Datasets” (ICDAR 2023).</p>
   </div>
 </section>
 
