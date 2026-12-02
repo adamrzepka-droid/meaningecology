@@ -82,7 +82,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
   <div>
     <h1>Archival Intelligence Project</h1>
     <p class="say">Handwriting Collator: an instrument that compares hands across archives and finds probable matches.</p>
-    <p class="status label">First results · November 2026</p>
+    <p class="status label">Results so far · December 2026</p>
   </div>
   <figure>
     <div class="plate" id="plate" role="img" aria-label="Rotating images of annotated books and manuscript letters"></div>
@@ -125,7 +125,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     <div class="steps">
       <h3>An LLM base model</h3><p>Our first results emerged from single judgments in a commercial Large Language Model given archival images from the Folger Shakespeare and Oxford Bodleian Libraries. The instrument is shown pages and gives a verdict each time, but does not yet learn from one case to the next. The next stage gives it the means to learn.</p>
       <h3>An iterative-learning instrument</h3><p>In this version, we implement conditions for the instrument to self-adjust over many rounds and many writers. We set goals and assess the outcomes, but allow the machine to improvise: letterforms, spacing, ink, paper, other material traces, physical dimensions, and whatever else proves useful are all fair game. We study what it comes to rely on. Where the instrument’s distinctions match those of paleographers, and where they reveal others, is one of the project’s interests.</p>
-      <h3>A dedicated model</h3><p>Here we are using high-performance computing to train a first model of our own, building on recent published methods. We are training this model in stages, first on public manuscript pages, then on the archive as it grows, and systematically opening its criteria to more of the page than letter shapes alone. This independent model aims to combine the capabilities of machine learning, high-performance computing, and traditional paleography, applied to — and continually informed by — a large and growing curated archive.</p>
+      <h3>A dedicated model</h3><p>Here we are using high-performance computing to train a first model of our own, building on recent published methods. We are training this model in stages, first on public manuscript pages, then on the archive as it grows, and systematically opening its criteria to more of the page than letter shapes alone. This independent model aims to combine the capabilities of machine learning, high-performance computing, and traditional paleography, applied to — and continually informed by — a large and growing curated archive. Alongside it we are testing a second published method, a model that learns from manuscript pages without being told who wrote them, shared with the project by its authors at TU Dortmund.</p>
       <h3>A paired investigation</h3><p>A fourth line of work pairs the instrument with large language models that investigate a document as a historian would: reading its content, tracing names, dates and provenance through catalogs and archives, and proposing who may have written it and where confirmed samples of that person’s hand survive. The instrument then tests each proposal against the page itself. Each side commits to its findings before seeing the other’s, so that agreement between the documentary argument and the visual match counts as independent evidence. This work begins with single unidentified documents.</p>
     </div>
   </div>
@@ -134,7 +134,7 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
 <section class="pad" id="laboratory">
   <h2>The full laboratory</h2>
   <div class="body">
-    <p>These four versions of the instrument are designed ultimately to function together, in a virtual laboratory that also includes analysis of document content and metadata by large language models.</p>
+    <p>These four versions of the instrument are designed ultimately to function together, in a virtual laboratory that also includes analysis of document content and metadata by large language models. A first result from two of them working in sequence is given below, at the end of the results.</p>
     <p>Additional instruments, existing and new, can be connected: similar instruments trained on symbolic imagery, ink, and pigment, for example; three-dimensional scanning and analysis of artifacts; and molecular materials analysis.</p>
   </div>
 </section>
@@ -154,12 +154,28 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;paddin
     <div class="figs">
       <div><b>26 of 26</b><span>pages by a known scribe found in the top ten among nearly 2,000 pages by other writers</span></div>
       <div><b>17 of 17</b><span>pages John Donne wrote between 1610 and 1625 ranked first in the same search, each matched from pages he wrote years earlier or later</span></div>
-      <div><b>21 of 26</b><span>pages from across Donne’s career, 1602 to 1625, found in the top ten, most of them ranked first</span></div>
       <div><b>142 of 189</b><span>letters in a single bound volume matched on the first attempt to another letter by the same writer, among 329 letters</span></div>
-      <div><b>88%</b><span>right writer ranked first on the field’s standard public test of 3,600 historical pages, within a point of the published result</span></div>
     </div>
-    <p class="note">The model works from the page image alone, with no names and no transcriptions. It was trained only on public manuscript pages; our own archive was used only to test it. The results hold when every reference page comes from a different library: 26 of 26 for the scribe and 20 of 26 for Donne. On the same tests, the project’s earlier search method found 12 of the Donne pages and matched half of the letters.</p>
+    <p class="note">The model works from the page image alone, with no names and no transcriptions. It was trained only on public manuscript pages; our own archive was used only to test it. The scribe’s result holds when every reference page comes from a different library: 26 of 26. On the same letters, the project’s earlier search method matched half.</p>
     <p class="note">The model was trained with the method of Marco Peer, Florian Kleber and Robert Sablatnig, “Towards Writer Retrieval for Historical Datasets” (ICDAR 2023).</p>
+    <h3 class="sub">A dedicated model: a second method</h3>
+    <p class="lead">Tested on our archive, November 2026.</p>
+    <div class="figs">
+      <div><b>26 of 26</b><span>pages by a known scribe found in the top ten among nearly 2,000 pages by other writers</span></div>
+      <div><b>21 of 21</b><span>pages of text from across John Donne’s career, 1602 to 1625, found in the top three whichever period of his life the reference pages came from</span></div>
+      <div><b>4 of 4</b><span>pages Donne wrote in 1602 ranked first from pages he wrote eight to twenty-three years later</span></div>
+      <div><b>168 of 189</b><span>letters in a single bound volume matched on the first attempt to another letter by the same writer, among 329 letters</span></div>
+    </div>
+    <p class="note">This model was not trained by us: we used the authors’ own trained model and code, with small repairs to the code, and our archive was used only to test it. It works from the page image alone, with no names and no transcriptions. It finds Donne’s earliest surviving letters from his late ones, which our first model could not. The results hold when every reference page comes from a different library: 26 of 26 for the scribe and 25 of 26 for Donne.</p>
+    <p class="note">The model and its code were shared with the project for research use by Tim Raven (TU Dortmund). Method: Tim Raven, Arthur Matei and Gernot A. Fink, “Self-Supervised Vision Transformers for Writer Retrieval” (ICDAR 2024).</p>
+    <h3 class="sub">Two models together: a first result</h3>
+    <p class="lead">December 2026.</p>
+    <div class="figs">
+      <div><b>180 of 189</b><span>letters matched on the first attempt when a large language model judged the search model’s leading candidates, up from 168</span></div>
+      <div><b>173 of 173</b><span>correct whenever the language model rated its first choice as more likely than not</span></div>
+      <div><b>6 of 6</b><span>searches in which no letter by the right writer was among the candidates, each flagged by the language model as unlikely</span></div>
+    </div>
+    <p class="note">Here two versions of the instrument work in sequence. The search model reads every page in the archive and proposes candidates; a large language model then examines those candidates and states a probability for each. It was given no names, and the pages were cut to leave out signatures and library numbering. Most of its corrections came from reading: the same business, the same people or the same turns of phrase in two letters whose hands looked different. It also draws on what it knows of the period. A search by handwriting alone cannot do that, and a reader cannot do it across an archive.</p>
   </div>
 </section>
 
